@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <title>EcoCache 演示二维码</title>
+    <style>
+      body { font-family: "Segoe UI", sans-serif; background: #f3f0e6; color: #1b2a22; margin: 0; }
+      main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+      h1 { font-size: 32px; margin-bottom: 8px; }
+      p { line-height: 1.5; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+      article { background: #fffdf8; border: 1px solid #e3d9c8; border-radius: 18px; padding: 18px; text-align: center; }
+      img { width: 220px; height: 220px; }
+      code { font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>EcoCache 演示二维码</h1>
+      <p>用 iPhone 上的 Expo Go 打开 App，进入「扫码」，对着下面任意一张二维码扫描。手机和这块屏幕不要是同一台设备。</p>
+      <div class="grid">
+        <article>
+          <h2>黑脸琵鹭</h2>
+          <img src="spoonbill.png" alt="黑脸琵鹭二维码" />
+          <p><code>ECOCACHE:spoonbill</code></p>
+        </article>
+        <article>
+          <h2>中华白海豚</h2>
+          <img src="dolphin.png" alt="中华白海豚二维码" />
+          <p><code>ECOCACHE:dolphin</code></p>
+        </article>
+        <article>
+          <h2>卢文氏树蛙</h2>
+          <img src="frog.png" alt="卢文氏树蛙二维码" />
+          <p><code>ECOCACHE:frog</code></p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,14 +1,33 @@
 {
   "expo": {
-    "name": "ecocache",
+    "name": "EcoCache",
     "slug": "ecocache",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "EcoCache 使用你的位置来显示与发现点的距离，并在进入范围时签到。",
+        "NSCameraUsageDescription": "EcoCache 使用相机扫描发现点二维码，用来捕获虚拟生物。相机不会保存照片。"
+      }
     },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "EcoCache 使用你的位置来显示与发现点的距离，并在进入范围时签到。"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "EcoCache 使用相机扫描发现点二维码，用来捕获虚拟生物。",
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

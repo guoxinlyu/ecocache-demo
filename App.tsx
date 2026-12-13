@@ -1,20 +1,38 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { RootNavigator } from './src/navigation';
+import { DiscoveryProvider, useDiscovery } from './src/state';
+import { theme } from './src/theme';
+
+function Gate() {
+  const { ready } = useDiscovery();
+  if (!ready) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color={theme.moss} />
+      </View>
+    );
+  }
+  return <RootNavigator />;
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <DiscoveryProvider>
+        <Gate />
+        <StatusBar style="dark" />
+      </DiscoveryProvider>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  loading: {
     flex: 1,
-    backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: theme.bg,
   },
 });
